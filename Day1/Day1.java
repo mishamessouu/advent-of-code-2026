@@ -11,12 +11,7 @@ void main() throws IOException  {
     lines.forEach(ParsedNumbers::add);
     reader.close();
 
-    int first = 123123123;
-    int second = 123123123;
-    int third = 123123123;
-
     HashMap<Integer, Integer> numberMap = new HashMap<>();
-    numberMap.put(123123123,1000);
 
     for(int i = 0; i<ParsedNumbers.size(); i++)
     {
@@ -31,22 +26,28 @@ void main() throws IOException  {
         }
     }
 
+    int first = 0, second = 0, third = 0; 
+    int firstCount = Integer.MIN_VALUE;            
+    int secondCount = Integer.MIN_VALUE;
+    int thirdCount = Integer.MIN_VALUE;
+
+
     for (int key : numberMap.keySet()) { 
-        int value = numberMap.get(key);
+        int count = numberMap.get(key);
 
-        if (value < numberMap.get(first))
+        if (count > firstCount)
         {
-            third = second;
-            second = first;
-            first = key;
+            third = second; thirdCount = secondCount;
+            second = first; secondCount = firstCount;
+            first = key; firstCount = count;
 
         }
-        else if(value < numberMap.get(second)){
-            third = second;
-            second = key;
+        else if(count > secondCount){
+            third = second; thirdCount = secondCount;
+            second = key; secondCount = count;
         }
-        else if(value < numberMap.get(third)){
-            third = key;
+        else if(count > thirdCount){
+            third = key; thirdCount = count;
         }
     }    
 
