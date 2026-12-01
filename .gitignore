@@ -1,0 +1,16 @@
+# Puzzle inputs: the Advent of Code creator asks people not to publish them.
+input.txt
+input*.txt
+inputs/
+
+# Java build output
+*.class
+out/
+bin/
+target/
+
+# Editor and OS files
+.vscode/
+.idea/
+*.iml
+.DS_Store
